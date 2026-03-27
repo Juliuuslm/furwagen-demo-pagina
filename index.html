@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furwagen — Refacciones y Accesorios de Alto Rendimiento</title>
+  <meta name="description" content="Distribuidor líder de refacciones y accesorios de alto rendimiento para autos y motos en México.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ─── LOADER ─────────────────────────────────────────── -->
+  <div id="loader">
+    <div class="loader-brand">FURWAGEN</div>
+    <div class="loader-bar-wrap"><div id="loader-bar"></div></div>
+    <div id="loader-percent">0%</div>
+    <div class="loader-tagline">CARGANDO EXPERIENCIA</div>
+  </div>
+
+  <!-- ─── HEADER ──────────────────────────────────────────── -->
+  <header class="site-header">
+    <nav class="site-nav">
+      <div class="nav-logo">
+        <span class="logo-mark">FW</span>
+        <span class="logo-text">FURWAGEN</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#refacciones">Refacciones</a></li>
+        <li><a href="#accesorios">Accesorios</a></li>
+        <li><a href="#autos">Autos</a></li>
+        <li><a href="#motos">Motos</a></li>
+      </ul>
+      <a href="#catalogo" class="nav-cta">EXPLORAR CATÁLOGO</a>
+      <button class="nav-hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <!-- ─── CANVAS (z:1, GSAP translateX moves this) ────────── -->
+  <div class="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- ─── HERO OVERLAY (z:20, fixed, outside scroll) ─────── -->
+  <div id="hero-overlay">
+    <!-- TOP: big heading above the car -->
+    <div class="hero-top">
+      <h1 class="hero-heading">
+        <span class="hero-word">FURWAGEN</span>
+      </h1>
+    </div>
+    <!-- BOTTOM: tagline + CTA below the car -->
+    <div class="hero-bottom">
+      <p class="hero-tagline">Sólo lo mejor para tu máquina.</p>
+      <a href="#catalogo" class="hero-cta">EXPLORAR CATÁLOGO</a>
+      <div class="scroll-indicator">
+        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+        <span class="scroll-text">Scroll</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FLOATING LABELS — Fase 2 (z:22) ─────────────────── -->
+  <div id="floating-labels-container" aria-hidden="true">
+    <div class="float-label" data-index="0" style="top:22%; left:48%">Amortiguadores Bilstein</div>
+    <div class="float-label" data-index="1" style="top:42%; left:54%">Escape Akrapovič</div>
+    <div class="float-label" data-index="2" style="top:62%; left:45%">Frenos Carbono-Cerámico</div>
+    <div class="float-label" data-index="3" style="top:78%; left:52%">Llantas Forjadas 20"</div>
+  </div>
+
+  <!-- ─── HEADLIGHT FLASH (z:30) ──────────────────────────── -->
+  <div id="headlight-flash" aria-hidden="true"></div>
+
+  <!-- ─── SCROLL CONTAINER ────────────────────────────────── -->
+  <div id="scroll-container">
+
+    <!-- FASE 2 — REFACCIONES: canvas derecha, texto izquierda -->
+    <section
+      id="section-refacciones-text"
+      class="scroll-section align-left"
+      data-enter="22" data-leave="38" data-animation="fade-up"
+      style="top:30%;">
+      <div class="section-inner">
+        <span class="section-label">002 / REFACCIONES</span>
+        <h2 class="section-heading">REFACCIONES DE PRECISIÓN PARA TU AUTO Y MOTO.</h2>
+        <p class="section-body">Trabajamos con las marcas más exigentes del mundo. Cada pieza certificada para el máximo rendimiento en pista y calle.</p>
+      </div>
+    </section>
+
+    <section
+      id="section-refacciones-list"
+      class="scroll-section align-left"
+      data-enter="28" data-leave="42" data-animation="stagger-up"
+      style="top:35%;">
+      <div class="section-inner">
+        <span class="section-label">COMPONENTES DESTACADOS</span>
+        <ul class="components-list">
+          <li class="component-item"><span class="component-dot"></span><span>Suspensión y amortiguadores ajustables</span></li>
+          <li class="component-item"><span class="component-dot"></span><span>Sistemas de escape de alta performance</span></li>
+          <li class="component-item"><span class="component-dot"></span><span>Frenos carbono-cerámico y pinzas sport</span></li>
+          <li class="component-item"><span class="component-dot"></span><span>Motores, transmisiones y componentes internos</span></li>
+        </ul>
+        <p class="section-note">Piezas certificadas · Instalación profesional disponible</p>
+      </div>
+    </section>
+
+    <!-- FASE 3 — ACCESORIOS: canvas izquierda, texto derecha -->
+    <section
+      id="section-accesorios-text"
+      class="scroll-section align-right"
+      data-enter="44" data-leave="60" data-animation="clip-reveal"
+      style="top:52%;">
+      <div class="section-inner">
+        <span class="section-label">003 / ACCESORIOS</span>
+        <h2 class="section-heading">ACCESORIOS PREMIUM QUE DEFINEN TU ESTILO.</h2>
+        <p class="section-body">Fibra de carbono forjado, sistemas aerodinámicos activos y personalización de alto nivel. Cada detalle, una declaración de rendimiento.</p>
+      </div>
+    </section>
+
+    <!-- FASE 3 — ESTADÍSTICAS: canvas centrada, anotaciones flotantes -->
+    <section
+      id="section-stats"
+      class="scroll-section section-stats"
+      data-enter="53" data-leave="67" data-animation="fade-up"
+      style="top:60%; height:100vh;">
+
+      <div class="stat-annotation stat-pos-left-top">
+        <div class="stat-value-wrap">
+          <span class="stat-prefix">−</span>
+          <span class="stat-number" data-value="30" data-decimals="0">0</span>
+          <span class="stat-suffix">LBS</span>
+        </div>
+        <span class="stat-label">REDUCCIÓN DE PESO</span>
+      </div>
+
+      <div class="stat-annotation stat-pos-right-top">
+        <div class="stat-value-wrap">
+          <span class="stat-number" data-value="480" data-decimals="0">0</span>
+          <span class="stat-suffix">HP</span>
+        </div>
+        <span class="stat-label">POTENCIA V10</span>
+      </div>
+
+      <div class="stat-annotation stat-pos-right-bottom">
+        <div class="stat-value-wrap">
+          <span class="stat-prefix">+</span>
+          <span class="stat-number" data-value="18" data-decimals="0">0</span>
+          <span class="stat-suffix">%</span>
+        </div>
+        <span class="stat-label">MEJORA AERODINÁMICA</span>
+      </div>
+
+    </section>
+
+    <!-- FASE 4 — CTA / CIERRE: canvas centrada, texto izquierda -->
+    <section
+      id="section-cta"
+      class="scroll-section align-left"
+      data-enter="72" data-leave="100" data-animation="scale-up"
+      data-persist="true"
+      style="top:84%;">
+      <div class="section-inner">
+        <span class="section-label">004 / FURWAGEN</span>
+        <h2 class="section-heading cta-heading">FURWAGEN:<br>TU PASIÓN,<br>NUESTRA MISIÓN.</h2>
+        <p class="section-body cta-body">Equipa tu vehículo con la excelencia que merece.</p>
+
+        <div class="cta-buttons">
+          <a href="#cotizar" class="cta-button cta-primary">COTIZAR AHORA</a>
+          <a href="#motos"   class="cta-button cta-secondary">VER CATÁLOGO DE MOTOS</a>
+        </div>
+
+        <form id="cta-form" novalidate>
+          <p class="form-label-text">Recibe ofertas exclusivas</p>
+          <div class="form-row">
+            <input type="text"  id="cta-name"  placeholder="Nombre" autocomplete="given-name">
+            <input type="email" id="cta-email" placeholder="Email"  autocomplete="email" required>
+          </div>
+          <button type="submit" class="form-submit">COTIZAR AHORA</button>
+          <div class="form-success" id="form-success">
+            <span>✓</span> ¡Gracias! Te contactamos pronto.
+          </div>
+        </form>
+
+        <div class="footer-meta">
+          <span>© 2025 Furwagen México</span>
+          <span class="sep">·</span><a href="#">Privacidad</a>
+          <span class="sep">·</span><a href="#">Términos</a>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /scroll-container -->
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
